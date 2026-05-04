@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ajay Kumar — AI & Data Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* ── GLOBAL BG VIDEO ── */
+#bg-video-wrap{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#bg-video{width:100%;height:100%;object-fit:cover;opacity:1}
+
+body{font-family:'DM Sans',sans-serif;background:transparent;color:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* all page content above the video */
+main,nav,footer,section{position:relative;z-index:1}
+
+/* ── GLASS UTIL ── */
+.glass{background:rgba(255,255,255,0.04);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.1);box-shadow:inset 0 1px 0 rgba(255,255,255,0.08)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:.9rem clamp(1.5rem,5vw,5rem)}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.2rem;border-radius:1rem}
+.nav-logo{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;letter-spacing:-.02em;color:#fff}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{font-size:.85rem;color:rgba(255,255,255,.7);text-decoration:none;letter-spacing:.04em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:#fff;color:#000;padding:.5rem 1.4rem;border-radius:.6rem;font-size:.82rem;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:.02em;transition:opacity .2s}
+.nav-cta:hover{opacity:.85}
+@media(max-width:767px){.nav-links{display:none}}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(1.5rem,5vw,5rem) clamp(3rem,7vh,5rem);padding-top:8rem}
+.hero-eyebrow{font-size:.78rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:1.4rem}
+h1.hero-title{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,7vw,6.5rem);font-weight:800;line-height:1.0;letter-spacing:-.04em;margin-bottom:1.4rem}
+h1.hero-title span{display:block}
+h1.hero-title .accent{color:rgba(255,255,255,.35)}
+.hero-sub{font-size:clamp(1rem,1.8vw,1.15rem);color:rgba(255,255,255,.55);line-height:1.7;max-width:520px;margin-bottom:2.5rem}
+.hero-btns{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:4rem}
+.btn-primary{background:#fff;color:#000;padding:.75rem 2rem;border-radius:.6rem;font-weight:600;font-size:.88rem;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity .2s}
+.btn-primary:hover{opacity:.85}
+.btn-ghost{border:1px solid rgba(255,255,255,.2);color:#fff;padding:.75rem 2rem;border-radius:.6rem;font-weight:500;font-size:.88rem;background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s,color .2s}
+.btn-ghost:hover{background:#fff;color:#000}
+.hero-chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.hero-chip{font-size:.75rem;padding:.35rem .9rem;border-radius:2rem;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);letter-spacing:.02em}
+
+/* fade-in anims */
+.fade-up{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ── SECTIONS ── */
+section{padding:6rem clamp(1.5rem,6vw,6rem);background:transparent}
+.section-label{font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.9rem}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,4vw,3rem);font-weight:700;letter-spacing:-.03em;margin-bottom:2.5rem;color:#fff;line-height:1.1}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr;gap:3rem;align-items:start}
+@media(min-width:768px){.about-grid{grid-template-columns:1.2fr 1fr}}
+.about-text p{color:rgba(255,255,255,.55);font-size:1rem;line-height:1.85;margin-bottom:1.1rem}
+.about-text p strong{color:#fff;font-weight:500}
+.skills-wrap{margin-top:2rem}
+.skills-wrap h4{font-family:'Syne',sans-serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.8rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.skill-tag{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,.7);padding:.32rem .8rem;border-radius:.375rem;font-size:.78rem}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat-card{padding:1.6rem;border-radius:.9rem}
+.stat-number{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:700;letter-spacing:-.05em;color:#fff;line-height:1}
+.stat-label{font-size:.78rem;color:rgba(255,255,255,.4);margin-top:.4rem}
+
+/* ── EXPERIENCE ── */
+.exp-list{display:flex;flex-direction:column;gap:1.5rem}
+.exp-card{border-radius:1rem;padding:2rem}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem}
+.exp-role{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:600;color:#fff}
+.exp-date{font-size:.78rem;color:rgba(255,255,255,.35);letter-spacing:.04em;white-space:nowrap}
+.exp-company{font-size:.88rem;color:rgba(255,255,255,.45);margin-bottom:1rem}
+.exp-bullets{padding-left:1.1rem;display:flex;flex-direction:column;gap:.5rem}
+.exp-bullets li{font-size:.88rem;color:rgba(255,255,255,.55);line-height:1.7;list-style-type:'→  '}
+
+/* ── PROJECTS ── */
+.projects-grid{display:grid;grid-template-columns:1fr;gap:1.2rem}
+@media(min-width:640px){.projects-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.projects-grid{grid-template-columns:1fr 1fr}}
+.project-card{border-radius:.9rem;padding:1.8rem;transition:transform .2s,border-color .2s;cursor:pointer}
+.project-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2)}
+.project-icon{width:40px;height:40px;background:rgba(255,255,255,.07);border-radius:.5rem;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:1.1rem}
+.project-card h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:600;color:#fff;margin-bottom:.5rem}
+.project-card p{font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.7}
+.project-bullets{padding-left:1rem;margin-top:.6rem;display:flex;flex-direction:column;gap:.3rem}
+.project-bullets li{font-size:.8rem;color:rgba(255,255,255,.4);line-height:1.6;list-style-type:'↳  '}
+.project-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.project-tag{font-size:.7rem;color:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.1);padding:.2rem .55rem;border-radius:.25rem}
+.project-link{display:inline-flex;align-items:center;gap:.3rem;margin-top:.9rem;font-size:.78rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s}
+.project-link:hover{color:#fff}
+
+/* ── EDUCATION ── */
+.edu-card{border-radius:1rem;padding:2rem;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem}
+.edu-left h3{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:.3rem}
+.edu-left p{font-size:.88rem;color:rgba(255,255,255,.45)}
+.edu-left .edu-degree{color:rgba(255,255,255,.6);margin-top:.2rem}
+.edu-right{text-align:right}
+.edu-cgpa{font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;color:#fff}
+.edu-cgpa-label{font-size:.75rem;color:rgba(255,255,255,.35);margin-top:.2rem}
+.edu-date{font-size:.8rem;color:rgba(255,255,255,.35);margin-top:.4rem}
+
+/* ── ACHIEVEMENTS ── */
+.ach-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:640px){.ach-grid{grid-template-columns:1fr 1fr}}
+.ach-card{border-radius:.9rem;padding:1.5rem;display:flex;gap:1rem;align-items:flex-start}
+.ach-icon{font-size:1.4rem;flex-shrink:0;margin-top:.1rem}
+.ach-card h4{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:600;color:#fff;margin-bottom:.3rem}
+.ach-card p{font-size:.83rem;color:rgba(255,255,255,.45);line-height:1.6}
+
+/* ── CONTACT ── */
+.contact-inner{max-width:580px}
+.contact-inner>p{color:rgba(255,255,255,.5);font-size:1rem;line-height:1.8;margin-bottom:2rem}
+.contact-links{display:flex;flex-direction:column;gap:.8rem}
+.contact-link{display:flex;align-items:center;gap:.9rem;color:rgba(255,255,255,.7);font-size:.88rem;text-decoration:none;padding:.85rem 1.1rem;border-radius:.6rem;transition:color .2s}
+.contact-link:hover{color:#fff}
+.contact-link:hover .c-icon{background:rgba(255,255,255,.12)}
+.c-icon{width:34px;height:34px;background:rgba(255,255,255,.06);border-radius:.4rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.85rem;transition:background .2s}
+.c-label{font-weight:500;color:#fff}
+.c-val{color:rgba(255,255,255,.35);margin-left:.2rem;font-size:.82rem}
+
+/* ── FOOTER ── */
+footer{padding:2rem clamp(1.5rem,6vw,6rem);border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+footer p{font-size:.78rem;color:rgba(255,255,255,.25)}
+
+/* ── SCROLL ANIM ── */
+[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+[data-reveal].revealed{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ══ GLOBAL BACKGROUND VIDEO ══ -->
+<div id="bg-video-wrap">
+  <video id="bg-video" autoplay loop muted playsinline>
+    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-bar glass">
+    <span class="nav-logo">AK</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in Touch</button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <p class="hero-eyebrow fade-up">AI Intern · Data Analyst · B.Tech Engineering Physics</p>
+  <h1 class="hero-title fade-up" style="transition-delay:.1s">
+    <span>Building intelligent</span>
+    <span class="accent">systems that</span>
+    <span>actually work.</span>
+  </h1>
+  <p class="hero-sub fade-up" style="transition-delay:.2s">
+    AI Intern at Nomad Pizza (Cure Foods) &amp; AI Associate at NMG Technologies — turning data and language models into tools that drive real decisions.
+  </p>
+  <div class="hero-btns fade-up" style="transition-delay:.3s">
+    <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View My Work</button>
+    <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in Touch</button>
+  </div>
+  <div class="hero-chips fade-up" style="transition-delay:.4s">
+    <span class="hero-chip">Python</span>
+    <span class="hero-chip">SQL</span>
+    <span class="hero-chip">Power BI</span>
+    <span class="hero-chip">LangChain</span>
+    <span class="hero-chip">Generative AI</span>
+    <span class="hero-chip">Agentic AI</span>
+    <span class="hero-chip">RAG</span>
+    <span class="hero-chip">n8n · Zapier</span>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <p class="section-label" data-reveal>About me</p>
+  <div class="about-grid">
+    <div class="about-text" data-reveal>
+      <h2 class="section-title">AI &amp; Data, built<br>for the real world.</h2>
+      <p>I'm <strong>Ajay Kumar</strong>, a final-year B.Tech student at <strong>Delhi Technological University</strong> (Engineering Physics, Electronics). I currently work as an <strong>AI Intern at Nomad Pizza – Cure Foods</strong> and recently completed a short stint as an <strong>AI Associate at NMG Technologies</strong>.</p>
+      <p>My work spans automated monitoring systems, Power BI dashboards, LLM-powered agents, and Text-to-SQL chatbots. I thrive at the boundary between raw data and actionable intelligence — making AI invisible by making it reliable.</p>
+      <p>I've also completed <strong>3 IBM Certifications</strong> in Data Analysis, Machine Learning, and SQL, and have solved <strong>180+ SQL problems</strong> across LeetCode, GeeksforGeeks, and DataLemur.</p>
+
+      <div class="skills-wrap">
+        <h4>Programming &amp; Query</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span><span class="skill-tag">SQL (Advanced)</span><span class="skill-tag">C++</span>
+        </div>
+        <h4>Libraries &amp; Frameworks</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Pandas</span><span class="skill-tag">NumPy</span><span class="skill-tag">Matplotlib</span><span class="skill-tag">Seaborn</span><span class="skill-tag">LangChain</span><span class="skill-tag">LangGraph</span>
+        </div>
+        <h4>BI &amp; Databases</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Power BI (DAX)</span><span class="skill-tag">Power Query</span><span class="skill-tag">Excel (Advanced)</span><span class="skill-tag">MySQL</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">Vector DBs</span>
+        </div>
+        <h4>AI &amp; Agentic Tools</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Generative AI</span><span class="skill-tag">RAG</span><span class="skill-tag">NLP</span><span class="skill-tag">Transformers</span><span class="skill-tag">Deep Learning</span><span class="skill-tag">n8n</span><span class="skill-tag">Zapier</span><span class="skill-tag">OpenCLAW</span><span class="skill-tag">Claude Code</span>
+        </div>
+        <h4>Developer Tools</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Git</span><span class="skill-tag">GitHub</span><span class="skill-tag">VS Code</span><span class="skill-tag">Jupyter</span><span class="skill-tag">Google Colab</span>
+        </div>
+      </div>
+    </div>
+
+    <div data-reveal>
+      <div class="stat-grid">
+        <div class="stat-card glass">
+          <div class="stat-number">7.95</div>
+          <div class="stat-label">CGPA at DTU</div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-number">50K+</div>
+          <div class="stat-label">Records Analyzed</div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-number">10+</div>
+          <div class="stat-label">BI Dashboards Built</div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-number">180+</div>
+          <div class="stat-label">SQL Problems Solved</div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-number">3</div>
+          <div class="stat-label">IBM Certifications</div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-number">35%</div>
+          <div class="stat-label">Avg. Efficiency Gain</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EXPERIENCE ══ -->
+<section id="experience">
+  <p class="section-label" data-reveal>Work Experience</p>
+  <h2 class="section-title" data-reveal>Where I've worked.</h2>
+  <div class="exp-list">
+
+    <div class="exp-card glass" data-reveal>
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">AI Intern</div>
+          <div class="exp-company">Nomad Pizza – Cure Foods · New Delhi</div>
+        </div>
+        <span class="exp-date">Mar 2026 – Present</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Built automated monitoring systems in Python to detect outlet closures on Swiggy and Zomato in real time, cutting average response time by <strong>30%</strong> and reducing potential revenue loss.</li>
+        <li>Designed Power BI dashboard and dataset that improved operational visibility and reduced manual tracking effort by <strong>40%</strong>, enabling faster decision-making across teams.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card glass" data-reveal>
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">AI Associate</div>
+          <div class="exp-company">NMG Technologies · New Delhi</div>
+        </div>
+        <span class="exp-date">Apr 2026</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Built and deployed AI-based marketing agents using OpenClaw and Claude to automate workflows.</li>
+        <li>Worked on MCP-based tool integration and contributed to marketing project execution.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card glass" data-reveal>
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Data Analyst Intern</div>
+          <div class="exp-company">Srishti Associates · New Delhi</div>
+        </div>
+        <span class="exp-date">Jun 2025 – Nov 2025</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Analyzed <strong>50,000+ records</strong> using SQL and Python (Pandas, NumPy) to surface actionable business insights and support data-driven decision-making.</li>
+        <li>Created <strong>10+ interactive Power BI dashboards</strong> for KPI tracking, improving visibility into budget utilization, labor efficiency, and material consumption by <strong>35%</strong>.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ PROJECTS ══ -->
+<section id="projects">
+  <p class="section-label" data-reveal>Selected Work</p>
+  <h2 class="section-title" data-reveal>Things I've built.</h2>
+  <div class="projects-grid">
+
+    <div class="project-card glass" data-reveal>
+      <div class="project-icon">💳</div>
+      <h3>Credit Card Financial Dashboard</h3>
+      <p>Interactive financial dashboard built from SQL-based transaction and customer data.</p>
+      <ul class="project-bullets">
+        <li>Improved reporting efficiency by 25% via SQL-driven data pipelines</li>
+        <li>Reduced data inconsistencies by 20% through cleaning &amp; transformation</li>
+        <li>Cut analysis time by 30% by identifying spending patterns across segments</li>
+      </ul>
+      <div class="project-tags">
+        <span class="project-tag">Power BI</span><span class="project-tag">SQL</span>
+      </div>
+      <a class="project-link" href="#" target="_blank">GitHub →</a>
+    </div>
+
+    <div class="project-card glass" data-reveal>
+      <div class="project-icon">🤖</div>
+      <h3>AI-Powered Text-to-SQL Chatbot</h3>
+      <p>Translates natural language into SQL using LLMs — making databases accessible to non-technical users.</p>
+      <ul class="project-bullets">
+        <li>Schema-aware query generation + automated SQL validation with LangChain</li>
+        <li>Multi-step reasoning (ReAct pattern) increased query reliability by ~25%</li>
+        <li>Safe execution layer prevents destructive queries</li>
+      </ul>
+      <div class="project-tags">
+        <span class="project-tag">Python</span><span class="project-tag">SQL</span><span class="project-tag">LangChain</span><span class="project-tag">MySQL</span>
+      </div>
+      <a class="project-link" href="#" target="_blank">GitHub →</a>
+    </div>
+
+    <div class="project-card glass" data-reveal>
+      <div class="project-icon">📡</div>
+      <h3>Outlet Monitoring System</h3>
+      <p>Real-time Python automation to detect restaurant closures on food delivery platforms.</p>
+      <ul class="project-bullets">
+        <li>30% reduction in average response time to outlet issues</li>
+        <li>Integrated with Power BI for live operational dashboards</li>
+      </ul>
+      <div class="project-tags">
+        <span class="project-tag">Python</span><span class="project-tag">Power BI</span><span class="project-tag">Automation</span>
+      </div>
+    </div>
+
+    <div class="project-card glass" data-reveal>
+      <div class="project-icon">🔗</div>
+      <h3>AI Marketing Agents</h3>
+      <p>Multi-agent orchestration for automated marketing workflows using Claude and OpenCLAW.</p>
+      <ul class="project-bullets">
+        <li>MCP-based tool integration for seamless workflow execution</li>
+        <li>Deployed production agents at NMG Technologies</li>
+      </ul>
+      <div class="project-tags">
+        <span class="project-tag">Claude</span><span class="project-tag">OpenCLAW</span><span class="project-tag">MCP</span><span class="project-tag">Agentic AI</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ EDUCATION ══ -->
+<section id="education">
+  <p class="section-label" data-reveal>Education</p>
+  <h2 class="section-title" data-reveal>Academic background.</h2>
+  <div class="edu-card glass" data-reveal>
+    <div class="edu-left">
+      <h3>Delhi Technological University</h3>
+      <p class="edu-degree">B.Tech in Engineering Physics — Major: Electronics</p>
+      <p style="margin-top:.5rem;color:rgba(255,255,255,.35);font-size:.82rem">New Delhi, India</p>
+    </div>
+    <div class="edu-right">
+      <div class="edu-cgpa">7.95</div>
+      <div class="edu-cgpa-label">CGPA</div>
+      <div class="edu-date">Nov 2022 – Jun 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ACHIEVEMENTS ══ -->
+<section id="achievements">
+  <p class="section-label" data-reveal>Achievements</p>
+  <h2 class="section-title" data-reveal>Credentials &amp; milestones.</h2>
+  <div class="ach-grid">
+    <div class="ach-card glass" data-reveal>
+      <span class="ach-icon">🏆</span>
+      <div>
+        <h4>IBM Certified — Data Analysis</h4>
+        <p>Completed IBM's professional certification in Data Analysis, covering statistical techniques and Python-based workflows. (2025)</p>
+      </div>
+    </div>
+    <div class="ach-card glass" data-reveal>
+      <span class="ach-icon">🏆</span>
+      <div>
+        <h4>IBM Certified — Machine Learning</h4>
+        <p>Completed IBM's professional certification covering supervised/unsupervised ML algorithms and model evaluation. (2025)</p>
+      </div>
+    </div>
+    <div class="ach-card glass" data-reveal>
+      <span class="ach-icon">🏆</span>
+      <div>
+        <h4>IBM Certified — SQL</h4>
+        <p>Completed IBM's SQL certification, validating advanced query writing, joins, CTEs, and database management skills. (2025)</p>
+      </div>
+    </div>
+    <div class="ach-card glass" data-reveal>
+      <span class="ach-icon">💡</span>
+      <div>
+        <h4>180+ SQL Problems Solved</h4>
+        <p>Consistent practice across LeetCode, GeeksforGeeks, and DataLemur — spanning window functions, recursion, and optimization.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <p class="section-label" data-reveal>Contact</p>
+  <div class="contact-inner">
+    <h2 class="section-title" data-reveal>Let's work together.</h2>
+    <p data-reveal>Whether you want to collaborate on an AI or data project, discuss ideas, or just say hello — my inbox is open.</p>
+    <div class="contact-links" data-reveal>
+      <a class="contact-link glass" href="tel:+919871505651">
+        <span class="c-icon">📞</span>
+        <span class="c-label">Phone</span>
+        <span class="c-val">+91-9871505651</span>
+      </a>
+      <a class="contact-link glass" href="mailto:ajaykumardtu1@gmail.com">
+        <span class="c-icon">✉</span>
+        <span class="c-label">Email</span>
+        <span class="c-val">ajaykumardtu1@gmail.com</span>
+      </a>
+      <a class="contact-link glass" href="https://linkedin.com/in/ajaykumar" target="_blank" rel="noopener">
+        <span class="c-icon">in</span>
+        <span class="c-label">LinkedIn</span>
+        <span class="c-val">linkedin.com/in/ajaykumar</span>
+      </a>
+      <a class="contact-link glass" href="https://github.com/ajaykumar" target="_blank" rel="noopener">
+        <span class="c-icon">⌥</span>
+        <span class="c-label">GitHub</span>
+        <span class="c-val">github.com/ajaykumar</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Ajay Kumar. All rights reserved.</p>
+  <p>AI Intern · Data Analyst · DTU '26</p>
+</footer>
+
+<script>
+// ── hero fade-ups
+window.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.fade-up').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 100 + i * 80);
+  });
+});
+
+// ── scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('revealed');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('[data-reveal]').forEach((el, i) => {
+  el.style.transitionDelay = (i % 4) * 0.08 + 's';
+  observer.observe(el);
+});
+
+// ── smooth scroll for anchors
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
